@@ -75,7 +75,23 @@ describe('calcularBeneficio', () => {
     });
   });
 
-  it('granInvalidez true debe sumar 30% del SBM al monto base', () => {
+  it('granInvalidez true en INDEMNIZACION debe sumar 30% del SBM al monto base', () => {
+    expect(calcularBeneficio(SBM, 15, { granInvalidez: true })).toEqual({
+      tipoBeneficio: 'INDEMNIZACION',
+      monto: 1_800_000,
+      periodicidad: 'UNICO',
+    });
+  });
+
+  it('granInvalidez true en PENSION_PARCIAL debe sumar 30% del SBM al monto base', () => {
+    expect(calcularBeneficio(SBM, 45, { granInvalidez: true })).toEqual({
+      tipoBeneficio: 'PENSION_PARCIAL',
+      monto: 600_000,
+      periodicidad: 'MENSUAL',
+    });
+  });
+
+  it('granInvalidez true en PENSION_TOTAL debe sumar 30% del SBM al monto base', () => {
     expect(calcularBeneficio(SBM, 70, { granInvalidez: true })).toEqual({
       tipoBeneficio: 'PENSION_TOTAL',
       monto: 1_000_000,
